@@ -1,3 +1,4 @@
+import { useState } from "react";
 import type { Node, NodeProps } from "@xyflow/react";
 import { Handle, Position } from "@xyflow/react";
 import NodeWrapper from "./NodeWrapper";
@@ -15,6 +16,8 @@ export default function SquareIconNode({
   id,
   data,
 }: NodeProps<SquareIconNode>) {
+  const [isHovered, setIsHovered] = useState(false);
+
   return (
     <NodeWrapper id={id}>
       <div
@@ -32,8 +35,14 @@ export default function SquareIconNode({
         padding: "12px",
         position: "relative",
       }}
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
     >
-      <Handle type="target" position={Position.Left} />
+      <Handle 
+        type="target" 
+        position={Position.Left} 
+        style={{ opacity: isHovered ? 1 : 0 }}
+      />
 
       {data.icon && (
         <img
@@ -61,7 +70,11 @@ export default function SquareIconNode({
         </div>
       )}
 
-      <Handle type="source" position={Position.Right} />
+      <Handle 
+        type="source" 
+        position={Position.Right} 
+        style={{ opacity: isHovered ? 1 : 0 }}
+      />
       </div>
     </NodeWrapper>
   );

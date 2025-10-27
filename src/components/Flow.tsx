@@ -47,7 +47,7 @@ export default function App() {
       onEdgesChange={onEdgesChange}
       onConnect={onConnect}
       snapToGrid={true}
-      snapGrid={[10, 10]}
+      snapGrid={[5, 5]}
       fitView
     >
       <Background />

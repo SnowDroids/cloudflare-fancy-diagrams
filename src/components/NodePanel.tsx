@@ -20,6 +20,17 @@ const nodeTemplates: NodeTemplate[] = [
   //   },
   // },
   {
+    type: "backdrop-node",
+    label: "🎨 Backdrop",
+    description: "Resizable backdrop for grouping nodes",
+    defaultData: { 
+      label: "",
+      width: 105,
+      height: 105,
+      theme: "light-gray"
+    },
+  },
+  {
     type: "text-node",
     label: "📝 Text Node",
     description: "Single-line editable text",
@@ -129,6 +140,8 @@ export default function NodePanel() {
       type: template.type,
       position,
       data: { ...template.defaultData },
+      // Set z-index for backdrop nodes to render behind other nodes
+      ...(template.type === "backdrop-node" && { zIndex: -1 }),
     };
 
     addNodes(newNode);

@@ -9,9 +9,12 @@ import SquareIconNode, {
 import TextNode, {
   type TextNode as TextNodeType,
 } from "./TextNode";
+import BackdropNode, {
+  type BackdropNode as BackdropNodeType,
+} from "./BackdropNode";
 
 // Append the types of you custom edges to the BuiltInNode type
-export type CustomNodeType = BuiltInNode | PositionLoggerNodeType | SquareIconNodeType | TextNodeType;
+export type CustomNodeType = BuiltInNode | PositionLoggerNodeType | SquareIconNodeType | TextNodeType | BackdropNodeType;
 
 export const initialNodes = [
 //   {
@@ -34,5 +37,6 @@ export const nodeTypes = {
   "position-logger": PositionLoggerNode,
   "square-icon": SquareIconNode,
   "text-node": TextNode,
+  "backdrop-node": BackdropNode,
   // Add any of your custom nodes here!
 } satisfies NodeTypes;

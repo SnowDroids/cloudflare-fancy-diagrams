@@ -17,6 +17,7 @@ export default function TextNode({
   data,
 }: NodeProps<TextNode>) {
   const [isEditing, setIsEditing] = useState(false);
+  const [isHovered, setIsHovered] = useState(false);
   const [text, setText] = useState(data.text || "Text");
   const [fontSize, setFontSize] = useState(data.fontSize || 16);
   const [showBorder, setShowBorder] = useState(data.showBorder ?? true);
@@ -72,7 +73,7 @@ export default function TextNode({
           }}
           onMouseDown={(e) => e.stopPropagation()}
         >
-          <Handle type="target" position={Position.Left} style={{ opacity: 0 }} />
+          <Handle type="target" position={Position.Left} style={{ opacity: isHovered ? 1 : 0 }} />
           
           <input
             ref={inputRef}
@@ -144,7 +145,7 @@ export default function TextNode({
             </label>
           </div>
 
-          <Handle type="source" position={Position.Right} style={{ opacity: 0 }} />
+          <Handle type="source" position={Position.Right} style={{ opacity: isHovered ? 1 : 0 }} />
         </div>
       </NodeWrapper>
     );
@@ -154,6 +155,8 @@ export default function TextNode({
     <NodeWrapper id={id}>
       <div
         onDoubleClick={handleDoubleClick}
+        onMouseEnter={() => setIsHovered(true)}
+        onMouseLeave={() => setIsHovered(false)}
         style={{
           padding: "12px 16px",
           border: showBorder ? `1px solid ${borderColor}` : "1px solid transparent",
@@ -166,9 +169,9 @@ export default function TextNode({
           userSelect: "none",
         }}
       >
-        <Handle type="target" position={Position.Left} style={{ opacity: 0 }} />
+        <Handle type="target" position={Position.Left} style={{ opacity: isHovered ? 1 : 0 }} />
         {text}
-        <Handle type="source" position={Position.Right} style={{ opacity: 0 }} />
+        <Handle type="source" position={Position.Right} style={{ opacity: isHovered ? 1 : 0 }} />
       </div>
     </NodeWrapper>
   );
